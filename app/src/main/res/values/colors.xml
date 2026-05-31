@@ -1,0 +1,61 @@
+<resources>
+    <!-- Brand Colors - Professional Modern Palette -->
+    <color name="primary_blue">#0F172A</color> <!-- Deep Navy -->
+    <color name="primary_blue_light">#3B82F6</color> <!-- Modern Blue -->
+    <color name="primary_purple">#6366F1</color> <!-- Indigo -->
+
+    <!-- Login Page Colors (Matching Image) -->
+    <color name="login_bg_blue">#5E72E4</color>
+    <color name="login_header_light">#EBF5FF</color>
+    <color name="login_button_dark">#2D398D</color>
+    <color name="login_input_glass">#33FFFFFF</color>
+
+    <!-- Professional Neutrals -->
+    <color name="page_bg">#F8FAFC</color> <!-- Very Light Gray/Blue -->
+    <color name="bg_gray_light">#F8FAFC</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="text_dark">#0F172A</color> <!-- Slate 900 -->
+    <color name="text_secondary">#475569</color> <!-- Slate 600 -->
+    <color name="text_gray_medium">#475569</color>
+    <color name="text_hint">#94A3B8</color> <!-- Slate 400 -->
+    <color name="card_stroke">#E2E8F0</color> <!-- Slate 200 -->
+    <color name="icon_gray">#94A3B8</color> <!-- Slate 400 -->
+    <color name="divider">#E2E8F0</color> <!-- Divider Color -->
+
+    <!-- Status & Semantic -->
+    <color name="stat_green">#059669</color> <!-- Emerald 600 -->
+    <color name="stat_red">#DC2626</color> <!-- Red 600 -->
+    <color name="stat_orange">#D97706</color> <!-- Amber 600 -->
+    <color name="stat_blue">#2563EB</color> <!-- Blue 600 -->
+    <color name="danger_red">#DC2626</color> <!-- Red 600 -->
+
+    <!-- Action Gradients -->
+    <color name="action_blue_start">#3B82F6</color>
+    <color name="action_blue_end">#2563EB</color>
+    <color name="action_green_start">#10B981</color>
+    <color name="action_green_end">#059669</color>
+    <color name="action_indigo_start">#818CF8</color>
+    <color name="action_indigo_end">#6366F1</color>
+    <color name="action_orange_start">#F59E0B</color>
+    <color name="action_orange_end">#D97706</color>
+
+    <!-- Button Colors -->
+    <color name="button_blue_start">#3B82F6</color>
+    <color name="button_blue_end">#2563EB</color>
+    <color name="button_green_start">#10B981</color>
+    <color name="button_green_end">#059669</color>
+
+    <!-- Gradients -->
+    <color name="top_blue_start">#1E293B</color> <!-- Slate 800 -->
+    <color name="top_blue_end">#334155</color> <!-- Slate 700 -->
+
+    <!-- UI Helpers -->
+    <color name="glass_bg">#33FFFFFF</color>
+    <color name="glass_border">#4DFFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Legacy / Compatibility -->
+    <color name="text_primary">#0F172A</color>
+    <color name="field_bg">#F1F5F9</color>
+</resources>

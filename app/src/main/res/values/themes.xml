@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <!-- DayNight থেকে Light এ পরিবর্তন করা হলো যাতে ডার্ক মোডেও সাদা থাকে -->
+    <style name="Base.Theme.CRPilot" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Customize your light theme here. -->
+    </style>
+
+    <style name="Theme.CRPilot" parent="Base.Theme.CRPilot" />
+
+    <style name="Theme.CRPilot.NoAnimation" parent="Theme.CRPilot">
+        <item name="android:windowAnimationStyle">@style/CRPilotWindowAnimation</item>
+    </style>
+
+    <style name="CRPilotWindowAnimation">
+        <item name="android:activityOpenEnterAnimation">@anim/no_anim</item>
+        <item name="android:activityOpenExitAnimation">@anim/no_anim</item>
+        <item name="android:activityCloseEnterAnimation">@anim/no_anim</item>
+        <item name="android:activityCloseExitAnimation">@anim/no_anim</item>
+    </style>
+
+    <style name="ShapeAppearance.Circle" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

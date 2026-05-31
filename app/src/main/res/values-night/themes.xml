@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <!-- ডার্ক থিম থাকা সত্ত্বেও এখানেও Light থিম ব্যবহার করা হলো যাতে সব সময় সাদা থাকে -->
+    <style name="Base.Theme.CRPilot" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Customize your dark theme here. -->
+    </style>
+
+    <style name="ShapeAppearance.Circle" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

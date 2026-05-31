@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="#28839DBC" />   <!-- Semi-transparent light bluish glass -->
+
+    <corners android:radius="16dp" />     <!-- Softer, more modern corners (increased from 8dp) -->
+
+    <!-- Optional thin border for better glass effect -->
+    <stroke
+        android:width="1dp"
+        android:color="#40FFFFFF" />
+
+</shape>

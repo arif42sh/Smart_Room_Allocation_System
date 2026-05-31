@@ -1,0 +1,117 @@
+<resources>
+    <string name="app_name">CRPilot</string>
+    <string name="capacity_format">Capacity: %1$d</string>
+    <string name="available">Available</string>
+    <string name="not_available">Not Available</string>
+
+    <string name="dashboard_title">Classroom Allocation System</string>
+    <string name="good_morning">Good Morning, Rahim</string>
+    <string name="department_info">CSE - Level 2 Term 1</string>
+    <string name="menu">Menu</string>
+    <string name="three">3</string>
+    <string name="free_rooms">Free Rooms</string>
+    <string name="available_8">8 Available</string>
+    <string name="active_booking">Active Booking</string>
+    <string name="room_305">Room 305</string>
+    <string name="time_10_00_11_30">10:00 - 11:30</string>
+    <string name="todays_bookings">Today\'s Bookings</string>
+    <string name="upcoming_2">2 Upcoming</string>
+    <string name="free_teachers">Free Teachers</string>
+    <string name="available_4">4 Available</string>
+    <string name="find_room">  Find Room</string>
+    <string name="book_room">  Book Room</string>
+    <string name="find_teacher">  Find Teacher</string>
+    <string name="view_routine">  View Routine</string>
+    <string name="free_rooms_right_now">Free Rooms Right Now</string>
+    <string name="room_210">Room 210</string>
+    <string name="capacity_45">Capacity: 45</string>
+    <string name="book">Book</string>
+    <string name="room_402">Room 402</string>
+    <string name="capacity_60">Capacity: 60</string>
+    <string name="room_305_time">Room 305  10:00 - 11:30</string>
+    <string name="purpose_ct">Purpose: CT</string>
+    <string name="view_details_arrow">View Details  &gt;</string>
+    <string name="announcement">Announcement</string>
+    <string name="exam_week_schedule">Exam Week Schedule</string>
+    <string name="new_exam_timetable">New exam timetable updated.</string>
+    <string name="read_more_arrow">Read More  &gt;</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="rooms">Rooms</string>
+    <string name="teachers">Teachers</string>
+    <string name="crs">CRs</string>
+    <string name="profile">Profile</string>
+
+    <!-- Profile Strings -->
+    <string name="personal_information">Personal Information</string>
+    <string name="name">Name</string>
+    <string name="student_id">Student ID</string>
+    <string name="department">Department</string>
+    <string name="level">Level</string>
+    <string name="term">Term</string>
+    <string name="phone">Phone</string>
+    <string name="email">Email</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="change_password">Change Password</string>
+    <string name="favorite_rooms">Favorite Rooms</string>
+    <string name="logout">Logout</string>
+    <string name="online">Online</string>
+    <string name="user_name">Rahim Ahmed</string>
+    <string name="user_dept_level">CSE - Level 2 Term 1</string>
+    <string name="user_id_val">2104021</string>
+    <string name="user_dept_val">CSE</string>
+    <string name="user_level_val">2</string>
+    <string name="user_term_val">1</string>
+    <string name="user_phone_val">017XXXXXXXX</string>
+    <string name="user_email_val">rahim@student.edu</string>
+
+    <!-- New Profile Features -->
+    <string name="booking_summary">Booking Summary</string>
+    <string name="total_bookings">Total Bookings</string>
+    <string name="past_bookings">Past Bookings</string>
+    <string name="notification_settings">Notification Settings</string>
+    <string name="booking_reminder">Booking Reminder</string>
+    <string name="booking_confirmation">Booking Confirmation</string>
+    <string name="admin_announcements">Admin Announcements</string>
+    <string name="help_support">Help / Support</string>
+    <string name="help_guide">Help Guide</string>
+    <string name="report_problem">Report Problem</string>
+    <string name="contact_admin">Contact Admin</string>
+
+    <!-- Summary Counts -->
+    <string name="count_total_bookings">12</string>
+    <string name="count_active_booking">1</string>
+    <string name="count_past_bookings">11</string>
+    <string name="level_term_label">Level / Term</string>
+    <string name="level_term_val">2 / 1</string>
+
+    <!-- CR List Strings -->
+    <string name="active_filters">Active Filters</string>
+    <string name="clear">Clear</string>
+
+    <!-- Teacher Profile Strings -->
+    <string name="teacher_profile">Teacher Profile</string>
+    <string name="teacher_name_sample">Dr. Rahman</string>
+    <string name="teacher_designation_sample">Assistant Professor</string>
+    <string name="teacher_dept_sample">Department: CSE</string>
+    <string name="current_status">Current Status</string>
+    <string name="status_teaching_sample">Status: Teaching</string>
+    <string name="current_room_sample">Current Room: 302</string>
+    <string name="time_sample">Time: 10:00 – 11:30</string>
+    <string name="todays_schedule">Today’s Schedule</string>
+    <string name="weekly_schedule">Weekly Schedule</string>
+    <string name="call">Call</string>
+    <string name="email_label">Email</string>
+    <string name="status_free">Status: Free</string>
+    <string name="no_active_class">No active class or lab</string>
+    <string name="currently_free">Currently Free</string>
+    <string name="calling_teacher">Calling teacher...</string>
+    <string name="opening_email">Opening Email...</string>
+    <string name="dept_prefix">Department: %1$s</string>
+    <string name="room_prefix">Room: %1$s</string>
+    <string name="end_time_prefix">End Time: %1$s</string>
+    <string name="section_prefix">Section %1$s</string>
+    <string name="class_fallback">Class</string>
+    <string name="level_prefix_char">L</string>
+    <string name="term_prefix_char">T</string>
+    <string name="n_a">N/A</string>
+</resources>
