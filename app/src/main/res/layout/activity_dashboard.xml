@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.dashboard.DashboardActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_dashboard_root">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/home_content"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            app:layout_constraintBottom_toTopOf="@id/bottomNav"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <!-- Main Hero Background -->
+                    <View
+                        android:id="@+id/header_bg"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:background="@drawable/dashboard_hero_surface" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="22dp"
+                        android:paddingTop="16dp">
+
+                        <!-- Brand Header -->
+                        <RelativeLayout
+                            android:id="@+id/top_bar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentStart="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-black"
+                                    android:text="CRpilot"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="26sp"
+                                    android:letterSpacing="0.03" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Classroom Management"
+                                    android:textColor="#C2D9FF"
+                                    android:textSize="11sp"
+                                    android:textAllCaps="true"
+                                    android:letterSpacing="0.12"
+                                    android:alpha="0.8" />
+                            </LinearLayout>
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/btn_notification"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:clickable="true"
+                                android:focusable="true"
+                                app:cardBackgroundColor="#22FFFFFF"
+                                app:cardCornerRadius="14dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="#30FFFFFF"
+                                app:strokeWidth="1dp">
+
+                                <FrameLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_notification"
+                                        app:tint="@android:color/white" />
+
+                                    <View
+                                        android:id="@+id/tv_notification_badge"
+                                        android:layout_width="9dp"
+                                        android:layout_height="9dp"
+                                        android:layout_gravity="top|end"
+                                        android:layout_marginTop="12dp"
+                                        android:layout_marginEnd="12dp"
+                                        android:background="@drawable/bg_notification_badge"
+                                        android:visibility="gone" />
+                                </FrameLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                        </RelativeLayout>
+
+                        <!-- Clean Minimalist User Profile Section -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/layout_user_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
+                            app:cardBackgroundColor="@android:color/transparent"
+                            app:cardCornerRadius="0dp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingVertical="8dp">
+
+                                <com.google.android.material.imageview.ShapeableImageView
+                                    android:id="@+id/iv_dashboard_profile"
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:padding="2dp"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_user"
+                                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Circle"
+                                    app:strokeColor="@android:color/white"
+                                    app:strokeWidth="2dp" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginStart="16dp"
+                                    android:layout_toEndOf="@id/iv_dashboard_profile"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tv_dashboard_name"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="1dp"
+                                        android:fontFamily="sans-serif-black"
+                                        android:text="John Doe"
+                                        android:textColor="@android:color/white"
+                                        android:textSize="22sp" />
+
+                                    <TextView
+                                        android:id="@+id/tv_dashboard_dept"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:alpha="0.85"
+                                        android:text="Dept. of Computer Science"
+                                        android:textColor="#E3EFFF"
+                                        android:textSize="13sp" />
+                                </LinearLayout>
+
+
+                            </RelativeLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Live Overview"
+                            android:textColor="@color/text_dark"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/dashboard_section_chip"
+                            android:paddingStart="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="5dp"
+                            android:text="Realtime"
+                            android:textColor="@color/primary_blue"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:alignmentMode="alignMargins"
+                        android:columnCount="2"
+                        android:useDefaultMargins="true">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/stat_free_rooms"
+                            android:layout_width="0dp"
+                            android:layout_height="132dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="22dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_faculty_status_ready"
+                                android:gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:padding="14dp">
+
+                                <ImageView
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/dashboard_icon_badge_blue"
+                                    android:padding="8dp"
+                                    android:src="@drawable/ic_home"
+                                    app:tint="@color/primary_blue" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="14dp"
+                                    android:text="Free Rooms"
+
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_free_rooms_count"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="14sp"
+                                    android:autoSizeMaxTextSize="18sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="2"
+                                    android:text="Live data"
+                                    android:textColor="@color/text_dark"
+                                    android:textSize="17sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/stat_free_teachers"
+                            android:layout_width="0dp"
+                            android:layout_height="132dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="22dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_faculty_status_ready"
+                                android:gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:padding="14dp">
+
+                                <ImageView
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_avatar_circle"
+                                    android:padding="8dp"
+                                    android:src="@drawable/ic_user"
+                                    app:tint="#A96500" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="14dp"
+                                    android:text="Free Teachers"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_free_teachers_count"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="14sp"
+                                    android:autoSizeMaxTextSize="18sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:text="Live data"
+                                    android:textColor="@color/text_dark"
+                                    android:textSize="17sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/stat_active_booking"
+                            android:layout_width="0dp"
+                            android:layout_height="132dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="22dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_faculty_status_ready"
+                                android:gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:padding="14dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Current Booking"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_stat_active_room"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="14sp"
+                                    android:autoSizeMaxTextSize="18sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:text="No Active"
+                                    android:textColor="@color/text_dark"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tv_stat_active_time"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="8sp"
+                                    android:autoSizeMaxTextSize="11sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:text="--:-- - --:--"
+                                    android:textColor="@color/primary_blue"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/stat_todays_bookings"
+                            android:layout_width="0dp"
+                            android:layout_height="132dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="22dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_faculty_status_ready"
+                                android:orientation="vertical"
+                                android:padding="14dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Today's Bookings"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_active_bookings_count"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="7dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="13sp"
+                                    android:autoSizeMaxTextSize="17sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:text="Live data"
+                                    android:textColor="@color/text_dark"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </GridLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="26dp"
+                        android:text="Current Booking"
+                        android:textColor="@color/text_dark"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layout_active_bookings_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/card_active_booking_details"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="24dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dashboard_booking_surface"
+                                android:orientation="vertical"
+                                android:padding="20dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView android:id="@+id/tv_active_booking_room" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No active room" android:textColor="@color/text_dark" android:textSize="22sp" android:textStyle="bold" />
+                                        <TextView android:id="@+id/tv_active_booking_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="--:-- - --:--" android:textColor="@color/primary_blue" android:textSize="14sp" android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <TextView android:id="@+id/tv_active_booking_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_filter_green" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingEnd="12dp" android:paddingBottom="6dp" android:text="Pending" android:textColor="@android:color/white" android:textSize="12sp" android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_date" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No date selected" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_edit" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_purpose_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No booking purpose" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_cancel_active_booking"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="18dp"
+                                    android:text="Cancel Booking"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/danger_red"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/danger_red" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/card_active_booking_details_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="24dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dashboard_booking_surface"
+                                android:orientation="vertical"
+                                android:padding="20dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView android:id="@+id/tv_active_booking_room_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No active room" android:textColor="@color/text_dark" android:textSize="22sp" android:textStyle="bold" />
+                                        <TextView android:id="@+id/tv_active_booking_time_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="--:-- - --:--" android:textColor="@color/primary_blue" android:textSize="14sp" android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <TextView android:id="@+id/tv_active_booking_status_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_filter_green" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingEnd="12dp" android:paddingBottom="6dp" android:text="Pending" android:textColor="@android:color/white" android:textSize="12sp" android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_date" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_date_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No date selected" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_edit" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_purpose_detail_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No booking purpose" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_cancel_active_booking_2"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="18dp"
+                                    android:text="Cancel Booking"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/danger_red"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/danger_red" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/card_active_booking_details_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            app:cardBackgroundColor="@android:color/white"
+                            app:cardCornerRadius="24dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#D9E4F4"
+                            app:strokeWidth="1dp"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dashboard_booking_surface"
+                                android:orientation="vertical"
+                                android:padding="20dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView android:id="@+id/tv_active_booking_room_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No active room" android:textColor="@color/text_dark" android:textSize="22sp" android:textStyle="bold" />
+                                        <TextView android:id="@+id/tv_active_booking_time_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="--:-- - --:--" android:textColor="@color/primary_blue" android:textSize="14sp" android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <TextView android:id="@+id/tv_active_booking_status_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_filter_green" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingEnd="12dp" android:paddingBottom="6dp" android:text="Pending" android:textColor="@android:color/white" android:textSize="12sp" android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_date" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_date_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No date selected" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal"><ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_edit" app:tint="@color/text_secondary"/><TextView android:id="@+id/tv_active_booking_purpose_detail_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="No booking purpose" android:textColor="@color/text_secondary" android:textSize="14sp"/></LinearLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_cancel_active_booking_3"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="18dp"
+                                    android:text="Cancel Booking"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/danger_red"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/danger_red" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_no_active_booking"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/dashboard_empty_surface"
+                        android:gravity="center"
+                        android:padding="28dp"
+                        android:text="No booked rooms found."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="26dp"
+                        android:text="Room Suggestions"
+                        android:textColor="@color/text_dark"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        app:cardBackgroundColor="@android:color/white"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#D9E4F4"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="18dp">
+
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:id="@+id/tv_suggested_room_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Live room suggestion" android:textColor="@color/text_dark" android:textSize="17sp" android:textStyle="bold" />
+                                    <TextView android:id="@+id/tv_suggested_room_primary_meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Available rooms will appear here" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                                </LinearLayout>
+                                <com.google.android.material.button.MaterialButton android:id="@+id/btn_book_now_room_210" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/dashboard_cta_soft" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:text="Unavailable" android:textAllCaps="false" android:textColor="@color/primary_blue" android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="14dp" android:background="#E8EEF7" />
+
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:id="@+id/tv_suggested_room_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Live room suggestion" android:textColor="@color/text_dark" android:textSize="17sp" android:textStyle="bold" />
+                                    <TextView android:id="@+id/tv_suggested_room_secondary_meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Available rooms will appear here" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                                </LinearLayout>
+                                <com.google.android.material.button.MaterialButton android:id="@+id/btn_book_now_room_402" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/dashboard_cta_soft" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:text="Unavailable" android:textAllCaps="false" android:textColor="@color/primary_blue" android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="26dp"
+                        android:text="Announcements"
+                        android:textColor="@color/text_dark"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        app:cardBackgroundColor="@android:color/white"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#D9E4F4"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/dashboard_announcement_surface"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView android:id="@+id/tv_announcement_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No announcement selected" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tv_announcement_body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Announcements from admin will appear here." android:textColor="#D8E6FF" android:textSize="14sp" />
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_read_more_announcement" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginTop="10dp" android:background="@drawable/dashboard_announcement_button" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:text="No announcement" android:textAllCaps="false" android:textColor="@android:color/white" android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/bottomNav"
+            layout="@layout/layout_bottom_nav"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:layout_width="320dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end">
+
+        <include
+            android:id="@+id/notificationDrawer"
+            layout="@layout/layout_notification_drawer" />
+    </com.google.android.material.navigation.NavigationView>
+
+</androidx.drawerlayout.widget.DrawerLayout>
